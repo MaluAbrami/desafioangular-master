@@ -1,0 +1,138 @@
+<header>
+    <div class="menu" @fadeIn>
+        <h1>Pet Care</h1>
+        <nav class="menu-tradicional">
+            <ul>
+                <li><a routerLink="" class="pagina-atual">Home</a></li>
+                <li><a routerLink="listagem-pets">Pets</a></li>
+                <li><a routerLink="listagem-agendamentos">Agendamentos</a></li>
+                <li [matBadge]="quantidadeNotificacoes"><a routerLink="listagem-notificacoes">Notificações</a></li>
+            </ul>
+        </nav>
+        <!-- Botão do menu hambúrguer -->
+        <button class="hamburger" (click)="toggleMenu()">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+        <!-- Menu dropdown -->
+        <ul class="menu-hamburguer" [class.open]="menuOpen">
+            <li><a routerLink="/">Home</a></li>
+            <li><a routerLink="/listagem-pets">Pets</a></li>
+            <li><a routerLink="/listagem-agendamentos">Agendamentos</a></li>
+            <li><a routerLink="/listagem-notificacoes">Notificações</a></li>
+        </ul>
+    </div>
+    <div class="banner" @slideInOut>
+        <h2>Cuidamos do seu pet com carinho</h2>
+        <p>Banho, tosa e muito mais para o seu melhor amigo!</p>
+        <a href="#nossos-servicos">Conheça nossos serviços</a>
+    </div>
+    <div class="imagem-header" @fadeIn>
+        <img src="https://static.wixstatic.com/media/84770f_cc7fbf222d044cf09028f921a0cfe36e~mv2.png/v1/fill/w_1395,h_839,al_c,q_90,usm_0.66_1.00_0.01,enc_avif,quality_auto/shutterstock_184908566%20copy.png"
+            alt="">
+    </div>
+</header>
+
+<main>
+    <section class="nossos-servicos" id="nossos-servicos">
+        <h2>Nossos Serviços</h2>
+        <p>Oferecemos uma variedade de serviços de alta qualidade para garantir o bem-estar do seu pet. Conheça cada um
+            deles abaixo.</p>
+        <a routerLink="cadastro-pet">Cadastre seu pet agora mesmo</a>
+        <p>Em seguida</p>
+        <a routerLink="cadastro-agendamento">Faça seu agendamento</a>
+        <div class="cards-container">
+            <div class="card">
+                <img src="https://itpetblog.com.br/wp-content/uploads/2023/06/banho_no_inverno.jpg" alt="Banho">
+                <div class="card__content">
+                    <h3 class="card__title">Banho</h3>
+                    <p class="card__description">Oferecemos um serviço de banho completo para o seu pet, utilizando
+                        produtos de alta qualidade e técnicas que garantem higiene, conforto e bem-estar.</p>
+                </div>
+            </div>
+            <div class="card">
+                <img src="https://img.freepik.com/fotos-gratis/mulher-tosquia-um-cachorro-cachorro-sentado-no-sofa-raca-yorkshire-terrier_1157-46558.jpg"
+                    alt="Tosa">
+                <div class="card__content">
+                    <h3 class="card__title">Tosa</h3>
+                    <p class="card__description">Proporcionamos um serviço de tosa com todo o cuidado e carinho que seu
+                        pet merece, garantindo conforto e bem-estar durante o processo.</p>
+                </div>
+            </div>
+            <div class="card">
+                <img src="https://optimumpet.com.br/media/uploads/2022/05/vacinas-essenciais-para-gatos.jpg"
+                    alt="Vacina">
+                <div class="card__content">
+                    <h3 class="card__title">Vacina</h3>
+                    <p class="card__description">Garantimos a saúde do seu pet com um serviço completo de vacinação,
+                        protegendo-o contra diversas doenças e assegurando o bem-estar do seu melhor amigo.</p>
+                </div>
+            </div>
+            <div class="card">
+                <img src="https://multivix.edu.br/wp-content/uploads/2020/01/como-montar-um-consultorio-de-veterinaria.jpg"
+                    alt="Consulta Veterinária">
+                <div class="card__content">
+                    <h3 class="card__title">Consulta Veterinária</h3>
+                    <p class="card__description">Nossos veterinários estão prontos para oferecer consultas de alta
+                        qualidade, garantindo a saúde e o bem-estar do seu pet. Conte conosco para diagnósticos precisos
+                        e cuidados especializados.</p>
+                </div>
+            </div>
+            <div class="card">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSvIWh0OcaM5O4K2NVOvFelT6V9170tI_N8vA&s"
+                    alt="Medicação">
+                <div class="card__content">
+                    <h3 class="card__title">Medicação</h3>
+                    <p class="card__description">Oferecemos suporte completo para a administração de medicamentos,
+                        garantindo que seu pet receba o cuidado necessário com segurança e conforto.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="avaliacoes-carrosel">
+        <div>
+            <h2 class="titulo-avaliacoes">Avaliações dos nossos Clientes</h2>
+            <div [class.carrosel-menor]="isSmall" [class.carrosel-maior]="isLarge" class="carrosel">
+                <div class="avaliacoes">
+                    @for (avaliacao of displayedAvaliacoes; track avaliacao) {
+                        <div class="avaliacao">
+                            <img [src]="avaliacao.img" alt="foto do pet">
+                            <p>{{ avaliacao.comentario }}</p>
+                            <h3>{{ avaliacao.nome }}</h3>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <hr>
+    <div class="informacoes-contato">
+        <h1>Pet Care</h1>
+        <div>
+            <h4>Endereço</h4>
+            <p>Rua dos Patas, 123,</p>
+            <p>Bairro dos Amiguinhos, </p>
+            <p>Cidade Animal - 12345-678</p>
+        </div>
+        <div>
+            <h4>Contato</h4>
+            <p>Telefone: (99) 99999-9999</p>
+            <p>E-mail: contato&#64;petshopamigosdosbichos.com.br</p>
+        </div>
+        <div>
+            <h4>Redes Sociais</h4>
+            <p><a href="">Instagram</a></p>
+            <p><a href="">Facebook</a></p>
+            <p><a href="">Twitter</a></p>
+        </div>
+    </div>
+    <hr>
+    <div>
+        <p>© 2025 Pet Care - Todos os direitos reservados.</p>
+    </div>
+</footer>

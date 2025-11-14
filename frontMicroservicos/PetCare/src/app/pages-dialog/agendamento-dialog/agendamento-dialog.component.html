@@ -1,0 +1,59 @@
+<body>
+    <h2>Reagendar</h2>
+
+    @if (isAutomatico) {
+    <mat-form-field>
+        <mat-label>Pet ID</mat-label>
+        <input matInput #nome="ngModel" [(ngModel)]="agendamentoEnvio.petId" disabled>
+    </mat-form-field>
+
+    <mat-form-field>
+        <mat-label>Escolha um serviço</mat-label>
+        <input matInput #servico="ngModel" [(ngModel)]="agendamentoEnvio.tipoServico" disabled>
+    </mat-form-field>
+    } @else {
+    <mat-form-field>
+        <mat-label>Pet ID</mat-label>
+        <mat-select [(ngModel)]="agendamentoEnvio.petId">
+            @for (pet of pets; track pet.id) {
+            <mat-option [value]="pet.id">{{ pet.id }}</mat-option>
+            }
+        </mat-select>
+    </mat-form-field>
+
+    <mat-form-field>
+        <mat-label>Escolha um serviço</mat-label>
+        <mat-select [(ngModel)]="agendamentoEnvio.tipoServico">
+            @for (servico of servicos; track servico) {
+            <mat-option [value]="servico">{{ servico }}</mat-option>
+            }
+        </mat-select>
+    </mat-form-field>
+    }
+
+    <mat-form-field>
+        <mat-label>Escolha uma data</mat-label>
+        <input matInput [matDatepicker]="picker" [(ngModel)]="dataSelecionada" (ngModelChange)="buscarHorariosDisponiveis($event)" [min]="minDate" [max]="maxDate" required>
+        <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+        <mat-datepicker #picker></mat-datepicker>
+    </mat-form-field>
+
+    <mat-form-field>
+        <mat-label>Escolha um horário</mat-label>
+        <mat-select [(ngModel)]="horarioSelecionado">
+            @for (horario of horarios; track horario) {
+            <mat-option [value]="horario">{{ horario }}</mat-option>
+            }
+        </mat-select>
+    </mat-form-field>
+
+    <mat-form-field>
+        <mat-label>Observações</mat-label>
+        <textarea matInput #observacoes="ngModel" [(ngModel)]="agendamentoEnvio.observacoes"></textarea>
+    </mat-form-field>
+
+    <div class="buttons-container">
+        <button mat-raised-button color="warn" (click)="onCancel()">Cancelar</button>
+        <button mat-raised-button color="primary" (click)="onSave()">Salvar</button>
+    </div>
+</body>

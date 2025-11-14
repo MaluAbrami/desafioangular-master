@@ -1,0 +1,134 @@
+<body>
+    <header>
+        <div class="menu" @fadeIn>
+            <h1>Pet Care</h1>
+            <nav class="menu-tradicional">
+                <ul>
+                    <li><a routerLink="">Home</a></li>
+                    <li><a routerLink="/listagem-pets" class="pagina-atual">Pets</a></li>
+                    <li><a routerLink="/listagem-agendamentos">Agendamentos</a></li>
+                    <li [matBadge]="quantidadeNotificacoes"><a routerLink="/listagem-notificacoes">Notificações</a></li>
+                </ul>
+            </nav>
+            <!-- Botão do menu hambúrguer -->
+            <button class="hamburger" (click)="toggleMenu()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <!-- Menu dropdown -->
+            <ul class="menu-hamburguer" [class.open]="menuOpen">
+                <li><a routerLink="/">Home</a></li>
+                <li><a routerLink="/listagem-pets">Pets</a></li>
+                <li><a routerLink="/listagem-agendamentos">Agendamentos</a></li>
+                <li><a routerLink="/listagem-notificacoes">Notificações</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <section class="main-container">
+        <div class="search-container" @slideInOut>
+            <div class="search-bar">
+                <div>
+                    <h2>Lista de Pets</h2>
+                </div>
+                <div class="select-container">
+                    <mat-form-field appearance="outline" class="search-select-field">
+                        <mat-select [(ngModel)]="especieSelecionada" (ngModelChange)="filtrar()" placeholder="Espécie">
+                            @for (especie of especies ; track especie) {
+                                <mat-option value="{{especie}}">{{especie}}</mat-option>
+                            }
+                        </mat-select>
+                    </mat-form-field>
+                    <mat-form-field appearance="outline" class="search-select-field">
+                        <mat-select [(ngModel)]="racaSelecionada" (ngModelChange)="filtrar()" placeholder="Raça">
+                            @for (raca of racasEspecie ; track raca) {
+                                <mat-option value="{{raca.nome}}">{{raca.nome}}</mat-option>
+                            }
+                        </mat-select>
+                    </mat-form-field>
+                </div>
+                <div class="input-container">
+                    <mat-form-field appearance="outline" class="search-input-field">
+                        <mat-label>Pesquisar...</mat-label>
+                        <input matInput type="text" [(ngModel)]="search" (input)="applyFilter($event)">
+                        <mat-icon matSuffix>search</mat-icon>
+                    </mat-form-field>
+                    <button mat-icon-button (click)="ngOnInit()">
+                        <mat-icon>refresh</mat-icon>
+                    </button>
+                    <a [routerLink]="['/cadastro-pet']">
+                        <button mat-icon-button>
+                            <mat-icon>add</mat-icon>
+                        </button>
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        @if (pets.length > 0) {
+        @for (pet of pets | paginate: { itemsPerPage: 5, currentPage: p }; track pet.id) {
+        <div class="pet-card" @cardsAppearFromCenter>
+            <div class="pet-titulo">
+                <div>
+                    <h3>{{ pet.nome }}</h3>
+                </div>
+                <div class="pet-buttons">
+                    <button mat-icon-button class="visibility-button" (click)="openMoreInfo(pet)">
+                        <mat-icon>visibility</mat-icon>
+                    </button>
+                    <button mat-icon-button class="edit-button" (click)="updatePet(pet)">
+                        <mat-icon>edit</mat-icon>
+                    </button>
+                    <button mat-icon-button class="delete-button" (click)="confirmDelete(pet.id)">
+                        <mat-icon>delete</mat-icon>
+                    </button>
+                </div>
+            </div>
+            <div class="agendamentos-button">
+                <button (click)="irParaCadastrarAgendamento(pet.id)">
+                    Realizar Agendamento
+                </button>
+                <button (click)="irParaListagemAgendamentos(pet.id)">
+                    Listar Agendamentos
+                </button>
+                <button (click)="deletarTodosOsAgendamentosDoPet(pet.id)">
+                    Deletar Agendamentos
+                </button>
+            </div>
+            <div class="pet-content">
+                <div class="pet-image">
+                    <img [src]="pet.imageUrl" alt="">
+                </div>
+                <div class="pet-info">
+                    <div class="pet-dados">
+                            <p><strong>ID:</strong> {{ pet.id }}</p>
+                            <p><strong>Data de Nascimento:</strong> {{ pet.dataNascimento | date:'dd/MM/yyyy' }}</p>
+                            <p><strong>Idade:</strong> {{ pet.idade }}</p>
+                            <p><strong>Tutor:</strong> {{ pet.tutor }}</p>
+                            <p><strong>Email do Tutor:</strong> {{ pet.emailTutor }}</p>
+                            <p><strong>Espécie:</strong> {{ pet.especie }}</p>
+                            <p><strong>Raça:</strong> {{ pet.racaNome }}</p>
+                            <p><strong>Peso:</strong> {{ pet.peso }} kg</p>
+                            <p><strong>Cor:</strong> {{ pet.cor }}</p>
+                            <p><strong>Descrição:</strong> {{ pet.descricao }}</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        }
+        } @else {
+        <div class="pet-card">
+            <h3>Nenhum pet encontrado.</h3>
+            <p><a [routerLink]="['/cadastro-pet']" class="cadastro-button">Cadastre um novo pet aqui</a></p>
+        </div>
+        }
+
+        <pagination-controls 
+        previousLabel="Anterior" 
+        nextLabel="Próximo" [maxSize]="3" 
+        [boundaryLinks]="true"
+        (pageChange)="onPageChange($event)">
+        </pagination-controls>
+    </section>
+</body>

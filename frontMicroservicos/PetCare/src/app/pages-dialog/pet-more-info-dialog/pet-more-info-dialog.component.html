@@ -1,0 +1,13 @@
+<body @dialogAnimation>
+    <div class="raca-info">
+        <h3>Informações da Raça</h3>
+        <p><strong>ID da Raça:</strong> {{ pet.raca.raca_Id }}</p>
+        <p><strong>Espécie:</strong> {{ pet.raca.especie }}</p>
+        <p><strong>Nome da Raça:</strong> {{ pet.raca.nome }}</p>
+        <p><strong>Expectativa de Vida:</strong> {{ pet.raca.expectativa_De_Vida }}</p>
+        <p><strong>Temperamento:</strong> {{ pet.raca.temperamento }}</p>
+        <p><strong>Origem:</strong> {{ pet.raca.origem }}</p>
+        <button type="button">Para mais informações</button>
+    </div>
+    <button type="button" (click)="onExit()">&#10006;</button>
+</body>

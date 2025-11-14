@@ -1,0 +1,8 @@
+<body>
+    <p>{{ data.message }}</p>
+
+    <div class="dialog-buttons" @dialogAnimation>
+        <button mat-button (click)="onCancel()">Cancelar</button>
+        <button mat-button color="warn" (click)="onConfirm()">Confirmar</button>
+    </div>
+</body>

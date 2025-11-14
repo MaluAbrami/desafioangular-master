@@ -1,0 +1,465 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Lora:wght@400;700&display=swap');
+
+* {
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background-image: linear-gradient(45deg, #E3F2FD, #B3D9FF, #A8E6CF);
+    height: auto;
+    min-height: 100vh;
+    margin: 0;
+}
+
+p {
+    font-family: 'Lora', serif;
+}
+
+header {
+    align-items: center;
+}
+
+.menu {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 5vw;
+    color: #105091;
+}
+
+/* Estilos do menu tradicional */
+.menu-tradicional {
+    display: flex; /* Exibe o menu tradicional */
+    list-style: none;
+    gap: 1rem;
+}
+
+.menu-tradicional a {
+    text-decoration: none;
+    color: #105091;
+    font-weight: bold;
+}
+
+.menu-tradicional {
+    display: flex;
+    list-style: none;
+    gap: 1rem;
+
+    ul {
+        list-style: none;
+        display: flex;
+
+        a {
+            text-decoration: none;
+            padding: 2vw;
+            color: #105091;
+            font-weight: bold;
+            margin: 5px;
+        }
+
+        .pagina-atual {
+            color: white;
+            background-color: #105091;
+            padding: 10px 2vw;
+            border-radius: 30px;
+        }
+
+        a:hover {
+            color: white;
+            background-color: #105091;
+            border-radius: 30px;
+            padding: 10px 2vw;
+            transform: scale(1.5);
+            transition: color 0.6s ease, background-color 0.6s ease;
+        }
+    }
+}
+
+.hamburger {
+    display: none; 
+    flex-direction: column;
+    justify-content: space-between;
+    width: 30px;
+    height: 20px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    z-index: 1000;
+}
+
+.hamburger span {
+    display: block;
+    width: 100%;
+    height: 3px;
+    background-color: #105091;
+    border-radius: 2px;
+    transition: all 0.3s ease;
+}
+
+.menu-hamburguer ul {
+    display: display;
+    list-style: none;
+    gap: 1rem;
+}
+
+.menu-hamburguer ul a {
+    text-decoration: none;
+    color: #105091;
+    font-weight: bold;
+}
+
+.menu-hamburguer ul.open {
+    display: flex;
+    flex-direction: column;
+    position: absolute;
+    top: 60px;
+    right: 10px;
+    background-color: #ffffff;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    border-radius: 10px;
+    padding: 1rem;
+    z-index: 999;
+}
+
+.menu-hamburguer ul.open li {
+    margin: 0.5rem 0;
+}
+
+.menu-hamburguer ul {
+    display: none;
+}
+
+.menu-hamburguer ul.open {
+    display: flex;
+}
+
+.menu-hamburguer {
+    display: none; 
+    flex-direction: column;
+    list-style: none;
+    position: absolute;
+    top: 60px;
+    right: 10px;
+    background-color: #ffffff;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    border-radius: 10px;
+    padding: 1rem;
+    z-index: 999;
+}
+
+.menu-hamburguer.open {
+    display: flex;
+}
+
+.menu-hamburguer li {
+    margin: 0.5rem 0;
+}
+
+.menu-hamburguer a {
+    text-decoration: none;
+    color: #105091;
+    font-weight: bold;
+}
+
+h2 {
+    color: #105091;
+    font-size: 2.5rem;
+    margin: 20px 0;
+    text-align: center;
+}
+
+.search-container {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    margin-top: 20px;
+    width: 90%;
+    border-radius: 1rem;
+}
+
+.search-bar {
+    width: 95%;
+    background-color: #E0F7FA;
+    padding: 15px;
+    margin-bottom: 1rem;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.select-container {
+    display: flex;
+    width: 100%;
+    gap: 1rem;
+}
+
+.input-container {
+    display: flex;
+    width: 100%;
+}
+
+.search-input-field {
+    width: 100%;
+}
+
+.search-select-field {
+    width: 100%;
+}
+
+.main-container {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    width: 100%;
+}
+
+.pet-card {
+    margin-top: 1rem !important;
+    display: flex;
+    flex-direction: column;
+    background-color: #E0F7FA;
+    margin: 2rem;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.4);
+    color: #105091;
+    width: 90%;
+}
+
+.pet-titulo {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    margin: 1rem;
+    margin-bottom: 0;
+
+    h3 {
+        font-size: clamp(32px, 3vw, 44px);
+        margin-top: 0;
+        margin-bottom: 2rem;
+        word-wrap: break-word;
+        overflow-wrap: break-word;
+    }
+
+    .pet-buttons {
+        display: flex;
+        gap: 2rem;
+    
+        .visibility-button {
+            color: #105091;
+        }
+    
+        .delete-button {
+            color: #FF0000;
+        }
+    }
+}
+
+.pet-image {
+    margin: 1rem;
+}
+
+.pet-image img {
+    width: 30vw;
+    height: auto;
+    max-height: 400px;
+    min-height: 400px;
+    object-fit: cover;
+    border-radius: 5px;
+}
+
+.pet-content {
+    display: flex;
+    gap: 5rem;
+    margin: 1rem;
+}
+
+.pet-info {
+    display: flex;
+    justify-content: start;
+    gap: 2rem;
+    overflow: auto;
+    align-items: center;
+}
+
+.pet-dados {
+    gap: 2rem;
+
+    div p {
+        font-size: clamp(14px, 1.2vw, 22px);
+        margin: 0;
+    }
+}
+
+.mat-icon {
+    font-family: 'Material Icons';
+    font-weight: normal;
+    font-style: normal;
+    font-size: 24px;
+    line-height: 1;
+    letter-spacing: normal;
+    text-transform: none;
+    display: inline-block;
+    white-space: nowrap;
+    word-wrap: normal;
+    direction: ltr;
+    -webkit-font-smoothing: antialiased;
+}
+
+.cadastro-button {
+    text-decoration: none;
+    color: white;
+    background-color: #105091;
+    border-radius: 10px;
+    padding: 10px;
+    font-size: 0.8rem;
+}
+
+.cadastro-button:hover {
+    background-color: #032241;
+}
+
+.pet-buttons {
+    margin-bottom: 1rem;
+}
+
+.agendamentos-button {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-evenly;
+    align-items: center;
+    gap: 1rem;
+}
+
+.agendamentos-button button {
+    width: 30%;
+    min-height: 40px;
+    height: auto;
+    font-size: 1rem;
+    background-color: #105091;
+    border-radius: 10px;
+    border: none;
+    color: white;
+    cursor: pointer;
+}
+
+.agendamentos-button button:hover {
+    background-color: #032241;
+    transform: scale(1.05);
+    transition: transform 0.5s ease-in-out;
+    transition: background-color 0.3s ease, transform 0.3s ease;
+}
+
+@media (min-width: 768px) {
+    .menu-tradicional {
+        display: flex; 
+    }
+
+    .menu-hamburguer {
+        display: none;
+    }
+
+    .hamburger {
+        display: none;
+    }
+}
+
+@media (max-width: 767px) {
+    .hamburger {
+        display: flex;
+    }
+
+    .menu-tradicional {
+        display: none;
+    }
+
+    .menu-hamburguer {
+        display: none;
+    }
+
+    .menu-hamburguer.open {
+        display: flex; 
+    }
+
+    header {
+        display: flex;
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .menu {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        width: 90%;
+        color: #105091;
+    }
+
+    .search-bar {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+
+        div {
+            justify-content: center;
+            width: 100% !important;
+            display: flex;
+            gap: 0.5rem;
+        }
+        
+        h2 {
+            font-size: 2rem;
+        }
+    }
+
+    .pet-titulo {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        margin: 1rem;
+        margin-bottom: 0;
+    }
+
+    .pet-image {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        
+        img {
+            width: 60vw !important;
+            height: 30vh !important;
+            min-height: auto;
+            max-height: auto;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+    }
+
+    .pet-content {
+        display: flex;
+        flex-direction: column;
+        gap: 0rem;
+    }
+
+    .pet-dados {
+        p {
+            font-size: 0.8rem;
+        }
+    }
+
+    .agendamentos-button {
+        gap: 0;
+    }
+
+    .agendamentos-button button{
+        font-size: 0.8rem !important;
+        height: auto;
+        width: auto;
+        min-width: 180px;
+        margin: 0.5rem;
+    }
+}

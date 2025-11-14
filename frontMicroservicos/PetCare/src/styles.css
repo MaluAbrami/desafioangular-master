@@ -1,0 +1,122 @@
+body {
+    margin: 0;
+    padding: 0;
+}
+html, body { height: 100%; }
+body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }
+
+.ngx-pagination {
+    display: flex;
+    justify-content: center;
+    list-style: none;
+    padding: 0;
+    margin: 20px 0;
+}
+
+.ngx-pagination li {
+    margin: 0 5px;
+}
+
+.ngx-pagination a {
+    padding: 10px 15px;
+    background: #E3F2FD; /* Softer blue background */
+    color: #0D47A1; /* Dark blue text */
+    text-decoration: none;
+    border-radius: 10px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    transition: background 0.3s, transform 0.3s;
+    margin-bottom: 1rem;
+}
+
+.ngx-pagination a:hover {
+    background: #90CAF9; /* Slightly darker blue on hover */
+    transform: translateY(-2px);
+}
+
+.ngx-pagination .current {
+    background: #42A5F5; /* Active page in a medium blue */
+    color: white;
+    font-weight: bold;
+    border-radius: 5px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+    margin-bottom: 1rem;
+}
+
+.ngx-pagination .disabled {
+    opacity: 0.5;
+    pointer-events: none;
+}
+
+/* Personalizando notificações de sucesso */
+.toast-success {
+    background-color: #28a745 !important;
+    /* Verde */
+    color: white !important;
+    font-weight: bold;
+    border-radius: 5px;
+}
+
+/* Personalizando notificações de erro */
+.toast-error {
+    background-color: #dc3545 !important;
+    /* Vermelho */
+    color: white !important;
+    font-weight: bold;
+    border-radius: 5px;
+}
+
+/* Personalizando notificações de aviso */
+.toast-warning {
+    background-color: #ffc107 !important;
+    /* Amarelo */
+    color: black !important;
+    font-weight: bold;
+    border-radius: 5px;
+}
+
+/* Personalizando notificações de informação */
+.toast-info {
+    background-color: #17a2b8 !important;
+    /* Azul */
+    color: white !important;
+    font-weight: bold;
+    border-radius: 5px;
+}
+
+/* Garante que os toasts não ocupem a largura total */
+#toast-container {
+    top: 12px !important;
+    right: 12px !important;
+    bottom: auto !important;
+    left: auto !important;
+    position: fixed !important;
+    width: auto !important;
+    max-width: 350px !important;
+}
+
+/* Ajusta a posição corretamente */
+#toast-container>div {
+    width: auto !important;
+    max-width: 350px !important;
+    /* Tamanho fixo para os toasts */
+    border-radius: 8px !important;
+    padding: 10px !important;
+    margin-bottom: 1rem;
+}
+
+/* Estilizando o botão de fechar do toast */
+#toast-container .toast-close-button {
+    color: #ffffff !important;
+    font-size: 18px !important;
+    font-weight: normal !important;
+    opacity: 0.7 !important;
+    cursor: pointer !important;
+    background: transparent !important;
+    border: none !important;
+    padding: 0px !important;
+    transition: opacity 0.2s ease-in-out !important;
+}
+
+#toast-container .toast-close-button:hover {
+    opacity: 1 !important;
+}

@@ -1,0 +1,85 @@
+<body>
+    <div class="main-container" @cardsAppearFromCenter>
+        <div class="pet-image">
+            <img [src]="imagemUrl" alt="Imagem do pet">
+        </div>
+        <div class="formulario">
+            <h2>Atualizar dados do pet</h2>
+            <div>
+                <mat-form-field>
+                    <mat-label>Nome</mat-label>
+                    <input matInput #nome="ngModel" [(ngModel)]="pet.nome" name="nome">
+                </mat-form-field>
+    
+                <mat-form-field>
+                    <mat-label>Data de Nascimento</mat-label>
+                    <input matInput [matDatepicker]="picker" #idade="ngModel" [(ngModel)]="pet.dataNascimento" name="dataNascimento" [min]="minDate" [max]="maxDate" required> 
+                    <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+                    <mat-datepicker #picker></mat-datepicker>
+                </mat-form-field>
+            </div>
+
+            <div>
+                <mat-form-field>
+                    <mat-label>Peso</mat-label>
+                    <input matInput #peso="ngModel" [(ngModel)]="pet.peso" name="peso">
+                </mat-form-field>
+
+                <mat-form-field>
+                    <mat-label>Cor</mat-label>
+                    <input matInput #cor="ngModel" [(ngModel)]="pet.cor" name="cor">
+                </mat-form-field>
+            </div>
+
+            <div>
+                <mat-form-field>
+                    <mat-label>Tutor</mat-label>
+                    <input matInput #tutor="ngModel" [(ngModel)]="pet.tutor" name="tutor">
+                </mat-form-field>
+    
+                <mat-form-field>
+                    <mat-label>Email do tutor</mat-label>
+                    <input matInput #emailTutor="ngModel" [(ngModel)]="pet.emailTutor" name="emailTutor">
+                </mat-form-field>
+            </div>
+
+            <div>
+                <mat-form-field>
+                    <mat-label>Raça</mat-label>
+                    <mat-select #raca="ngModel" [(ngModel)]="pet.raca" name="raca">
+                        <mat-option [value]="pet.raca">{{ pet.raca }}</mat-option>
+                        @for (raca of racas; track raca) {
+                            @if(raca.nome !== pet.raca) {
+                                <mat-option [value]="raca.nome">{{ raca.nome }}</mat-option>
+                            }
+                        }
+                    </mat-select>
+                </mat-form-field>
+            
+                <mat-form-field>
+                    <mat-label>Espécie</mat-label>
+                    <mat-select #especie="ngModel" [(ngModel)]="pet.especie" name="especie">
+                        <mat-option [value]="pet.especie">{{ pet.especie }}</mat-option>
+                        @for (especie of especies; track especie) {
+                            @if(especie !== pet.especie) {
+                                <mat-option [value]="especie">{{ especie }}</mat-option>
+                            }
+                        }
+                    </mat-select>
+                </mat-form-field>
+            </div>
+
+            <div>
+                <mat-form-field class="descricao">
+                    <mat-label>Descrição</mat-label>
+                    <textarea matInput #descricao="ngModel" [(ngModel)]="pet.descricao"></textarea>
+                </mat-form-field>
+            </div>
+    
+            <div class="buttons-container">
+                <button mat-raised-button color="warn" class="button-left" (click)="onCancel()">Voltar</button>
+                <button mat-raised-button color="primary" class="button-right" (click)="onConfirm()">Salvar</button>
+            </div>
+        </div>
+    </div>
+</body>
