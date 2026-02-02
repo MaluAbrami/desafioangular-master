@@ -1,0 +1,5 @@
+# Desafio de Estágio na GFT Technologies
+Este projeto é um sistema distribuído baseado na arquitetura de microserviços, desenvolvido para gerenciar o cadastro de pets, agendamentos e envio de notificações por e-mail para os tutores. Ele utiliza .NET 5, RabbitMQ para mensageria e MySQL como banco de dados, além de contar com conteinerização via Docker.
+Dentro do mesmo repositório também está o projeto do frontend, desenvolvido em Angular, responsável por fornecer uma interface responsiva para interação dos tutores e administradores do sistema.
+Além disso, processos de comunicação assíncrona foram implementados via RabbitMQ para garantir desacoplamento entre os serviços, maior escalabilidade e tolerância a falhas. O uso de Docker e docker-compose facilita a orquestração dos serviços localmente e possibilita reproduzir o ambiente em diferentes máquinas.
+Esse projeto foi um desafio de desenvolvimento durante o meu estágio, criado com o objetivo de aplicar conhecimentos na prática e aprofundar conceitos de arquitetura distribuída, mensageria, conteinerização e integração entre serviços.
